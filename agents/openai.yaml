@@ -1,0 +1,4 @@
+interface:
+  display_name: "vox-style-video"
+  short_description: "Build directed paper-collage video systems"
+  default_prompt: "Use $vox-style-video to build A-roll, evidence-gated B-roll, anchored C-roll, or a director-planned full explainer with one of ten shared themes, its matching narration profile, optional papercraft-diorama physics, approval gates, QA, and validated handoff files."

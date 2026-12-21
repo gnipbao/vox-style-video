@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "distinctiveness_contract_version": "1.0",
+  "distinctiveness_neighbor_pairs": [
+    ["american-retro", "newsprint-editorial"],
+    ["american-retro", "70s-groovy"],
+    ["swiss-modern", "atomic-age"],
+    ["punk-zine", "newsprint-editorial"],
+    ["soviet-constructivist", "wpa-propaganda"],
+    ["wpa-propaganda", "70s-groovy"],
+    ["chinese-ink", "gilded-deco"],
+    ["atomic-age", "70s-groovy"],
+    ["newsprint-editorial", "gilded-deco"]
+  ],
+  "presets": [
+    {
+      "id": "american-retro",
+      "label": "美式复古广告拼贴",
+      "recommended_topics": ["商业", "体育", "消费", "金钱", "品牌故事"],
+      "keywords": ["business", "sports", "consumer", "money", "brand", "商业", "体育", "消费", "金钱", "品牌"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "american-retro-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:american-retro-narration-v1",
+        "tone": "confident, lively and lightly playful",
+        "pace": "brisk but fully articulated",
+        "cadence": "short declarative sentences with crisp contrast beats",
+        "emphasis": "turning points, comparisons and concrete stakes",
+        "avoid": ["hard-sell advertising voice", "shouting or fake period slang"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:american-retro",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:american-retro-v1",
+          "required_visual_tokens": ["oversized asymmetric starburst", "rectangular price-ticket cards without numbers", "visible masking-tape corners", "pulp-ad photo cutout with a cream keyline"],
+          "forbidden_neighbor_tokens": ["blank newspaper column grid", "heavy black halftone evidence photo", "concentric rounded arch bands", "bean-shaped color fields"],
+          "palette_hierarchy": "warm cream is the dominant field; print red is the primary action color; mustard and muted teal remain smaller competing accents; charcoal anchors the subject",
+          "shape_language": "asymmetric pulp-ad blocks, sharp starbursts and ticket-like rectangles with deliberately commercial mid-century scale contrast",
+          "rendering_rule": "combine coarse halftone photography with screen-printed cardstock and visibly taped edges; never smooth the layout into a newspaper grid or rounded riso poster",
+          "typography_signature": "one oversized generic slab or wood-type headline paired with a much smaller condensed sales-card line, always asymmetric"
+        },
+        "idiom": "original mid-century American advertising and pulp-magazine editorial paper collage",
+        "palette": ["#F2E3BD", "#C83A2B", "#D7A928", "#2D6A64", "#171717"],
+        "palette_description": "warm cream, print red, mustard, muted teal and charcoal",
+        "typography_policy": "bold generic wood-type and heavy slab-like display lettering; use only approved short English words in generated media and render Chinese deterministically in post",
+        "finish": "aged newsprint, coarse halftone, restrained ink misregistration and worn paper fibers",
+        "mood": "nostalgic, confident and punchy",
+        "motion_energy": "punchy",
+        "materials": ["warm uncoated paper", "vintage photographic cutouts", "screen-printed cardstock", "masking tape", "shallow paper shadows"],
+        "background_props": ["price cards without readable numbers", "simple product silhouettes", "starbursts", "receipts without readable text", "bold geometric scraps"],
+        "evidence_objects": ["comparison cards", "product silhouettes", "coins", "shopping baskets", "score markers rendered in post"],
+        "composition_by_aspect_ratio": {
+          "9:16": "stacked mid-century magazine cover with the presenter or primary metaphor centered in the middle 70 percent and clear face, hand, title and subtitle safe zones",
+          "16:9": "wide mid-century editorial spread with a protected presenter or subject zone and supporting evidence arranged left to right",
+          "1:1": "center-weighted vintage ad tile with generous edge clearance and one dominant relationship",
+          "3:4": "portrait magazine page with one dominant subject, two supporting paper groups and a protected lower-third zone"
+        },
+        "motion_grammar": ["card slide with a visible settle", "rigid paper pivot", "short parallax shift", "stamp-shaped accent landing away from faces and hands"],
+        "negative_prompt": ["exact historic advertisements or copied brand layouts", "logos, proprietary typefaces or readable fabricated prices", "glossy 3D or cinematic depth of field", "internal jump cuts or sudden zooms", "texture applied to a real presenter's face, skin or hair"]
+      }
+    },
+    {
+      "id": "swiss-modern",
+      "label": "瑞士现代信息设计",
+      "recommended_topics": ["科技", "金融", "知识解释", "系统", "流程"],
+      "keywords": ["technology", "finance", "explainer", "system", "process", "AI", "科技", "金融", "知识", "系统", "流程"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "swiss-modern-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:swiss-modern-narration-v1",
+        "tone": "calm, precise and analytical",
+        "pace": "measured and even",
+        "cadence": "clean clauses with deliberate pauses at causal steps",
+        "emphasis": "definitions, mechanisms and numeric relationships",
+        "avoid": ["hype", "choppy urgency"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:swiss-modern",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:swiss-modern-v1",
+          "required_visual_tokens": ["strict modular grid with wide white space", "one signal-red alignment bar", "hairline connector network", "baseline-aligned rectangular cards"],
+          "forbidden_neighbor_tokens": ["orbit ellipse around a central mechanism", "molecule-node constellation", "teal diagram card with a crisp cream keyline"],
+          "palette_hierarchy": "off-white occupies most of the canvas; charcoal defines the grid; exactly one signal-red accent leads; cobalt appears only as restrained secondary evidence",
+          "shape_language": "orthogonal modules, measured gutters, thin rules and rectangular cards aligned to a visible information grid",
+          "rendering_rule": "use precise registration, clean matte stock and quiet print grain; prohibit decorative starbursts, retro orbits and torn collage edges",
+          "typography_signature": "generic neutral grotesque with flush-left modular hierarchy, tight leading and exact baseline alignment"
+        },
+        "idiom": "original Swiss International editorial information design translated into tactile flat paper collage",
+        "palette": ["#F7F4EA", "#111111", "#D4312D", "#315C9B", "#D8D4C8"],
+        "palette_description": "off-white and charcoal with one signal-red accent and restrained cobalt",
+        "typography_policy": "generic neutral grotesque, tight hierarchy and modular alignment; preserve approved short labels only and render Chinese, figures and data deterministically in post",
+        "finish": "clean matte paper, crisp keylines, subtle print grain and precise registration",
+        "mood": "precise, calm and confident",
+        "motion_energy": "calm",
+        "materials": ["smooth uncoated paper", "modular grid cards", "thin rule lines", "flat diagram connectors", "subtle paper shadows"],
+        "background_props": ["blank data cards", "node diagrams", "folders", "connectors", "measured geometric fields"],
+        "evidence_objects": ["pipeline modules", "archive cards", "nodes", "drawers", "comparison grids"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical modular grid with large open zones, one dominant center module and protected top and lower thirds",
+          "16:9": "wide modular information grid with a left-to-right causal path and protected lower third",
+          "1:1": "balanced square grid with one dominant module and three supporting cells",
+          "3:4": "portrait information page with a strong top-to-bottom grid and generous side margins"
+        },
+        "motion_grammar": ["module slide on one axis", "connector draw-on", "card pivot no more than a few degrees", "precise settle into the grid"],
+        "negative_prompt": ["copied corporate identities or proprietary fonts", "invented data, percentages or UI", "decorative clutter", "glossy 3D dashboards", "multiple camera moves or sudden reframing"]
+      }
+    },
+    {
+      "id": "punk-zine",
+      "label": "朋克小报拼贴",
+      "recommended_topics": ["观点", "音乐", "青年文化", "反主流", "高能评论"],
+      "keywords": ["opinion", "music", "youth", "counterculture", "rebellion", "观点", "音乐", "青年", "反叛"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "punk-zine-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:punk-zine-narration-v1",
+        "tone": "direct, skeptical and energized",
+        "pace": "fast but controlled",
+        "cadence": "clipped lines with sharp rhetorical turns",
+        "emphasis": "contradictions, power relationships and evidence-backed challenges",
+        "avoid": ["constant yelling", "unsupported outrage or profanity"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:punk-zine",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:punk-zine-v1",
+          "required_visual_tokens": ["black-and-white xerox field", "single fluorescent tear strip", "crossed rough-tape marks", "scissor-ripped uneven edge"],
+          "forbidden_neighbor_tokens": ["blank newspaper column grid", "torn horizontal headline strip", "asymmetric front-page lead layout"],
+          "palette_hierarchy": "black and dirty warm white dominate almost completely; exactly one fluorescent spot color creates the only chromatic interruption",
+          "shape_language": "off-axis ripped strips, abrupt crop marks, tape crosses and visibly hand-cut asymmetry",
+          "rendering_rule": "photocopy contrast must crush midtones and preserve rough torn edges; never refine the result into a readable broadsheet or balanced magazine page",
+          "typography_signature": "one to three generic cut-paper words with deliberately uneven baselines and photocopied edge breakup"
+        },
+        "idiom": "original DIY punk-zine and photocopied editorial collage",
+        "palette": ["#F3F0E7", "#111111", "#FF3E9D", "#B9FF2C"],
+        "palette_description": "black and warm white with exactly one fluorescent spot color chosen per project",
+        "typography_policy": "generic cut-paper display lettering limited to one to three approved English words; all Chinese titles and subtitles are deterministic post overlays",
+        "finish": "photocopy grain, torn newsprint, rough tape and restrained misregistration",
+        "mood": "urgent, raw and rebellious",
+        "motion_energy": "punchy",
+        "materials": ["black-and-white photocopies", "torn newspaper", "rough tape", "fluorescent cardstock", "scissor-cut geometric scraps"],
+        "background_props": ["crossed-out shapes", "blank clipping strips", "tape crosses", "rough arrows", "photocopied textures"],
+        "evidence_objects": ["quotation strips without text", "megaphones", "broken grids", "contrasting cards", "directional arrows"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical DIY cover with one large photographic cutout, one fluorescent field and open space around face and hands",
+          "16:9": "wide xerox spread with an off-center subject and cut-driven supporting scraps",
+          "1:1": "square protest-flyer tile with one dominant cutout and restrained edge clutter",
+          "3:4": "portrait zine page with an off-center hero and three large, separable paper accents"
+        },
+        "motion_grammar": ["paper strip slide", "rigid accent pivot", "stamp landing", "hard editorial cut between separate clips"],
+        "negative_prompt": ["ransom-note text that resembles a real threat", "copied band marks, album art or proprietary layouts", "generated Chinese subtitles", "unstable internal reframing or shot discontinuity", "face redraw, halftone skin or body-background fusion"]
+      }
+    },
+    {
+      "id": "soviet-constructivist",
+      "label": "构成主义编辑拼贴",
+      "recommended_topics": ["工业史", "革命史", "政治史", "劳动", "宏大系统"],
+      "keywords": ["industry", "revolution", "politics", "labor", "system", "工业", "革命", "政治", "劳动"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "soviet-constructivist-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:soviet-constructivist-narration-v1",
+        "tone": "grave, declarative and historically analytical",
+        "pace": "steady with restrained urgency",
+        "cadence": "strong causal clauses with measured pauses",
+        "emphasis": "systems, labor, industrial scale and historical turning points",
+        "avoid": ["propagandistic certainty", "militaristic chanting"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:soviet-constructivist",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:soviet-constructivist-v1",
+          "required_visual_tokens": ["signal-red diagonal wedge", "radiating arrow beam", "factory-and-gear silhouette", "hard black letterpress block"],
+          "forbidden_neighbor_tokens": ["monumental civic worker silhouette", "stepped flat landscape bands", "simple rectilinear civic border"],
+          "palette_hierarchy": "cream is only ground; signal red and hard black carry nearly all hierarchy; ochre is a minor support color",
+          "shape_language": "aggressive diagonals, triangular wedges, radiating beams and compressed photomontage blocks",
+          "rendering_rule": "use hard letterpress spread and sharp cardstock edges with decisive diagonal tension; never relax into broad horizontal public-information bands",
+          "typography_signature": "generic condensed geometric display lettering locked to a steep diagonal axis with hard black-red contrast"
+        },
+        "idiom": "original early-20th-century Constructivist photomontage grammar with bold diagonal paper geometry",
+        "palette": ["#EFE2C1", "#B3261E", "#151515", "#C89B3C"],
+        "palette_description": "cream, signal red and black with a restrained ochre support color",
+        "typography_policy": "generic condensed geometric display lettering on strong diagonals; only approved short text, with Chinese and factual labels rendered in post",
+        "finish": "letterpress grain, newsprint, hard paper edges and visible ink spread",
+        "mood": "heroic, urgent and analytical rather than propagandistic",
+        "motion_energy": "punchy",
+        "materials": ["red and black cardstock", "archival photographic cutouts", "letterpress paper", "diagonal rule strips", "shallow hard shadows"],
+        "background_props": ["gears", "factory silhouettes", "diagonal beams", "route arrows", "blank evidence placards"],
+        "evidence_objects": ["machines", "worker silhouettes", "production flows", "dated documents", "maps"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical diagonal hierarchy with a stable central face or evidence object and protected top and bottom zones",
+          "16:9": "wide diagonal flow from lower left to upper right with one dominant subject and two evidence groups",
+          "1:1": "square radial-diagonal poster with one central relationship and clean corners",
+          "3:4": "portrait diagonal editorial page with a stable middle subject and controlled edge geometry"
+        },
+        "motion_grammar": ["diagonal card slide", "arrow draw-on", "rigid beam pivot", "decisive settle before the next cut"],
+        "negative_prompt": ["copied propaganda posters, emblems or state symbols", "invented political claims or slogans", "militarized spectacle", "3D flying typography", "unstable internal reframing or morphing faces"]
+      }
+    },
+    {
+      "id": "wpa-propaganda",
+      "label": "公共信息丝网印刷",
+      "recommended_topics": ["公共健康", "劳动", "城市", "环境", "公共议题"],
+      "keywords": ["public health", "labor", "city", "civic", "environment", "公共健康", "劳动", "城市", "环境", "公益"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "wpa-propaganda-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:wpa-propaganda-narration-v1",
+        "tone": "warm, civic-minded and constructive",
+        "pace": "steady and accessible",
+        "cadence": "plain-spoken sentences with inclusive pauses",
+        "emphasis": "shared stakes, practical action and public evidence",
+        "avoid": ["fearmongering", "patronizing authority voice"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:wpa-propaganda",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:wpa-propaganda-v1",
+          "required_visual_tokens": ["monumental civic worker silhouette", "stepped flat landscape bands", "three-ink screenprint fill", "simple rectilinear civic border"],
+          "forbidden_neighbor_tokens": ["signal-red diagonal wedge", "concentric rounded arch bands", "visible two-color riso overprint"],
+          "palette_hierarchy": "choose exactly three muted inks; navy or forest forms the largest mass, brick marks the human action, and ochre remains a small public-information accent on warm paper",
+          "shape_language": "broad rectilinear poster masses, simplified civic silhouettes, stepped terrain and calm monumental framing",
+          "rendering_rule": "render every major form as a flat opaque screenprint fill with almost no internal texture; prohibit soft riso overprint, bean shapes and psychedelic curves",
+          "typography_signature": "generic upright civic stencil lettering in one calm horizontal band, never bubbly, curved or decorative"
+        },
+        "idiom": "original 1930s public-information and travel-poster screenprint translated into editorial paper collage",
+        "palette": ["#E9D8B4", "#264653", "#C65A38", "#D3A742", "#314A32"],
+        "palette_description": "muted three-color screenprint chosen from navy, brick, ochre and forest on warm paper",
+        "typography_policy": "generic stencil-like civic display lettering; use only verified approved short copy and render Chinese information in post",
+        "finish": "flat screenprint ink, coarse paper tooth and restrained registration error",
+        "mood": "earnest, civic and constructive",
+        "motion_energy": "calm",
+        "materials": ["matte screenprint paper", "flat silhouette cutouts", "broad color blocks", "simple rule borders", "soft paper shadows"],
+        "background_props": ["public buildings", "trees", "tools", "simple rays", "blank civic placards"],
+        "evidence_objects": ["workers", "health symbols without logos", "city blocks", "resource flows", "before-and-after cards"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical public-information poster with one dominant action and quiet text-safe bands",
+          "16:9": "wide civic mural-like spread with a left-to-right action and a protected lower third",
+          "1:1": "square public-message tile with one strong silhouette relationship",
+          "3:4": "portrait travel-poster hierarchy with a stable subject and broad negative space"
+        },
+        "motion_grammar": ["broad paper layer slide", "symbol card settle", "single-axis parallax", "stable closing hold"],
+        "negative_prompt": ["copied government insignia, campaign marks or historical posters", "unverified public-health claims", "fearmongering imagery", "glossy cinematic realism", "multiple simultaneous camera actions"]
+      }
+    },
+    {
+      "id": "70s-groovy",
+      "label": "七十年代 Riso 拼贴",
+      "recommended_topics": ["食物", "生活方式", "文化", "怀旧", "音乐"],
+      "keywords": ["food", "lifestyle", "culture", "nostalgia", "music", "食物", "生活", "文化", "怀旧", "音乐"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "70s-groovy-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:70s-groovy-narration-v1",
+        "tone": "warm, conversational and gently playful",
+        "pace": "relaxed-medium with a light rhythmic lift",
+        "cadence": "rounded sentences with occasional upbeat contrast",
+        "emphasis": "human habits, culture and sensory details",
+        "avoid": ["camp imitation", "forced slang or sing-song delivery"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:70s-groovy",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:70s-groovy-v1",
+          "required_visual_tokens": ["concentric rounded arch bands", "bean-shaped color fields", "visible two-color riso overprint", "avocado-mustard dominant field"],
+          "forbidden_neighbor_tokens": ["oversized asymmetric starburst", "monumental civic worker silhouette", "orbit ellipse around a central mechanism"],
+          "palette_hierarchy": "mustard and avocado dominate together; cream opens breathing space; rust is the warm focal accent; deep blue is limited to a small grounding counterweight",
+          "shape_language": "soft concentric arches, bean forms, rounded stripes and relaxed radial groupings with no heroic hard-edged monumentality",
+          "rendering_rule": "make offset riso layers and translucent overprint visibly structural; prohibit opaque WPA poster fills, rectilinear borders and scientific orbit diagrams",
+          "typography_signature": "one short generic rounded seventies title with inflated counters and a gently arched baseline"
+        },
+        "idiom": "original 1970s groovy print and risograph editorial paper collage",
+        "palette": ["#F1DCA7", "#D6A62E", "#A4472D", "#687B3C", "#2E4057"],
+        "palette_description": "mustard, rust, avocado, cream and restrained deep blue",
+        "typography_policy": "generic rounded seventies display forms for one approved short title; render Chinese, prices and subtitles deterministically in post",
+        "finish": "warm risograph grain, soft overprint and fibrous matte paper",
+        "mood": "warm, playful and funky",
+        "motion_energy": "punchy",
+        "materials": ["warm matte stock", "risograph color layers", "rounded paper shapes", "vintage photographic cutouts", "soft offset shadows"],
+        "background_props": ["arches", "sun shapes", "rounded stripes", "food silhouettes", "record-like circles without labels"],
+        "evidence_objects": ["ingredient groups", "culture artifacts", "timeline cards", "comparison pairs", "people in everyday settings"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical rounded-band composition with one hero subject and breathing room around the face or metaphor",
+          "16:9": "wide layered-band spread with a relaxed left-to-right reading path",
+          "1:1": "square radial composition with one hero and three rounded support groups",
+          "3:4": "portrait magazine page with curved bands, one central subject and protected subtitle space"
+        },
+        "motion_grammar": ["rounded card slide", "gentle rigid pivot", "single paper ripple away from text", "short settle on the beat"],
+        "negative_prompt": ["copied record covers, brand marks or famous posters", "psychedelic distortion that harms readability", "fake prices or labels", "liquid morphing or rubbery faces", "fast internal zooms or repeated whip movement"]
+      }
+    },
+    {
+      "id": "chinese-ink",
+      "label": "新中式水墨木刻拼贴",
+      "recommended_topics": ["中国历史", "传统文化", "古代技术", "人物", "地理"],
+      "keywords": ["Chinese history", "tradition", "dynasty", "heritage", "中国历史", "传统", "朝代", "古代", "文化"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "chinese-ink-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:chinese-ink-narration-v1",
+        "tone": "restrained, reflective and historically grounded",
+        "pace": "unhurried but not ceremonial",
+        "cadence": "spacious clauses with clean pauses after names, dates and causal turns",
+        "emphasis": "continuity, transformation and material evidence",
+        "avoid": ["pseudo-classical diction", "mystical vagueness or fortune-cookie aphorisms"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:chinese-ink",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:chinese-ink-v1",
+          "required_visual_tokens": ["ink-line contour drawing", "xuan-paper negative-space field", "blank cinnabar seal block", "single route-thread path"],
+          "forbidden_neighbor_tokens": ["bilateral stepped frame symmetry", "thin champagne-foil ray", "fine charcoal keyline arch"],
+          "palette_hierarchy": "unprinted xuan-like cream is the largest field; charcoal ink establishes structure; cinnabar is one compact focal mark; ochre and indigo remain sparse evidence accents",
+          "shape_language": "breathing asymmetry, ink contours, restrained torn archival strips and one continuous route thread",
+          "rendering_rule": "preserve fibrous paper and controlled ink bleed with large quiet voids; prohibit metallic foil, repeated Deco framing and dense newspaper tiling",
+          "typography_signature": "verified Chinese is set deterministically in post with restrained editorial Song-style hierarchy; generated frames use only blank seal shapes"
+        },
+        "idiom": "contemporary Chinese ink-line and woodblock evidence collage inside an original editorial information system",
+        "palette": ["#F1E3C2", "#1C1917", "#A4372C", "#C68B39", "#263F63"],
+        "palette_description": "warm xuan-like cream, charcoal ink, cinnabar, mineral ochre and restrained indigo",
+        "typography_policy": "exact verified Chinese is rendered deterministically in post by default; generated imagery may use blank seal shapes and approved one-to-three-word English labels only",
+        "finish": "fibrous paper, restrained ink bleed, woodblock grain and torn archival edges",
+        "mood": "elegant, historical and evidence-led",
+        "motion_energy": "calm",
+        "materials": ["fibrous xuan-like paper", "ink-line cutouts", "woodblock texture", "archival document strips", "cinnabar cardstock"],
+        "background_props": ["route threads", "blank seal shapes", "scroll fragments", "architectural silhouettes", "artifact cards"],
+        "evidence_objects": ["historical figures", "artifacts", "maps", "architecture", "craft tools", "dated labels rendered in post"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical contemporary history-magazine hierarchy with one evidence object, stacked route or process logic and protected title zones",
+          "16:9": "wide contemporary editorial spread with left-to-right route logic and protected lower third",
+          "1:1": "square archival tile with one artifact or figure and a restrained route ring",
+          "3:4": "portrait archival magazine page with one dominant evidence object and wide fibrous-paper margins"
+        },
+        "motion_grammar": ["ink-line card slide", "route thread draw-on", "paper sheet reveal", "seal-shape settle without readable characters"],
+        "negative_prompt": ["generic dragon or phoenix decoration", "gold-heavy imperial luxury or fantasy wuxia lighting", "fake readable Chinese or indiscriminate calligraphy", "traditional scroll panorama replacing editorial hierarchy", "texture applied to a real presenter's face, skin or hair"]
+      }
+    },
+    {
+      "id": "atomic-age",
+      "label": "原子时代复古未来拼贴",
+      "recommended_topics": ["科学", "太空", "未来趋势", "能源", "发明"],
+      "keywords": ["science", "space", "future", "energy", "invention", "科学", "太空", "未来", "能源", "发明"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "atomic-age-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:atomic-age-narration-v1",
+        "tone": "curious, optimistic and scientifically rigorous",
+        "pace": "brisk with clear technical articulation",
+        "cadence": "question-to-mechanism-to-consequence progression",
+        "emphasis": "scale, mechanisms, uncertainty and future implications",
+        "avoid": ["breathless science-fiction hype", "unsupported inevitability"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:atomic-age",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:atomic-age-v1",
+          "required_visual_tokens": ["orbit ellipse around a central mechanism", "molecule-node constellation", "safety-orange starburst marker", "teal diagram card with a crisp cream keyline"],
+          "forbidden_neighbor_tokens": ["strict modular grid with wide white space", "concentric rounded arch bands", "visible two-color riso overprint"],
+          "palette_hierarchy": "cream and deep navy establish the field; teal carries mechanisms; safety orange is the primary signal; yellow is a very small discovery accent",
+          "shape_language": "elliptical orbits, molecule nodes, instrument-like diagram cards and small controlled starbursts",
+          "rendering_rule": "use crisp science-diagram keylines and clean halftone inside a flat retro-future system; prohibit groovy overprint blobs and rigid Swiss grid dominance",
+          "typography_signature": "generic geometric science-display labels with circular counters, short technical lines and disciplined spacing"
+        },
+        "idiom": "original 1950s atomic-age retro-futurist science editorial paper collage",
+        "palette": ["#F3E6C4", "#2D8C93", "#E66A3A", "#172A3A", "#D8B84C"],
+        "palette_description": "cream, teal, safety orange, deep navy and restrained yellow",
+        "typography_policy": "generic geometric science-display lettering for approved short English labels; render Chinese, measurements and data in post",
+        "finish": "clean halftone, starburst screenprint, matte paper and light registration error",
+        "mood": "optimistic, bright and curious",
+        "motion_energy": "punchy",
+        "materials": ["matte color paper", "scientific diagram cards", "halftone photographs", "orbit-line cutouts", "small starburst accents"],
+        "background_props": ["orbits", "molecule-like node diagrams", "rocket silhouettes", "instrument panels without UI", "scale arrows"],
+        "evidence_objects": ["scientific instruments", "cross-sections", "orbital paths", "energy flows", "before-and-after diagrams"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical science-poster hierarchy with one central mechanism and orbit accents kept outside face and text zones",
+          "16:9": "wide retro-future diagram with a clear left-to-right causal path",
+          "1:1": "square orbital tile with one central subject and three evidence satellites",
+          "3:4": "portrait science magazine page with one dominant cutaway and protected captions area"
+        },
+        "motion_grammar": ["orbit line draw-on without camera orbit", "diagram card slide", "rigid starburst scale pop", "stable final alignment"],
+        "negative_prompt": ["copied science-fiction franchises or mission marks", "invented scientific data", "functional UI or unreadable instrument labels", "glossy spaceship CGI", "changing perspective, unstable reframing or object morphing"]
+      }
+    },
+    {
+      "id": "newsprint-editorial",
+      "label": "复古报刊编辑拼贴",
+      "recommended_topics": ["新闻", "AI", "科技口播", "观点解释", "时事背景"],
+      "keywords": ["news", "AI", "technology", "editorial", "commentary", "新闻", "科技", "口播", "观点", "时事"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "newsprint-editorial-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:newsprint-editorial-narration-v1",
+        "tone": "calm, curious and evidence-first editorial",
+        "pace": "conversational-medium",
+        "cadence": "clear setup, sourced turn and concise implication",
+        "emphasis": "verified facts, contrasts and why-it-matters",
+        "avoid": ["sensational newsreader voice", "false balance or fabricated certainty"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:newsprint-editorial",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:newsprint-editorial-v1",
+          "required_visual_tokens": ["blank newspaper column grid", "torn horizontal headline strip", "heavy black halftone evidence photo", "asymmetric front-page lead layout"],
+          "forbidden_neighbor_tokens": ["oversized asymmetric starburst", "black-and-white xerox field", "bilateral stepped frame symmetry"],
+          "palette_hierarchy": "cream and charcoal dominate like a printed front page; deep red is one editorial rail; mustard is limited to a small evidence highlight; aged beige remains secondary paper",
+          "shape_language": "columnar broadsheet blocks, torn horizontal headline bands and one asymmetric lead image with supporting document fragments",
+          "rendering_rule": "use coarse high-contrast newspaper halftone and visible paper tears; prohibit metallic foil, centered luxury symmetry and fluorescent xerox chaos",
+          "typography_signature": "one generic bold condensed headline aligned to a column edge, with a much smaller sober deck beneath it"
+        },
+        "idiom": "original mid-century front-page news-feature editorial paper collage",
+        "palette": ["#F1E4C4", "#8F2D24", "#D2A637", "#232323", "#D8CBA8"],
+        "palette_description": "cream white, deep red, mustard yellow, charcoal and aged newsprint beige",
+        "typography_policy": "generic bold condensed news headline treatment for approved short English words; Chinese keywords, titles, dates and subtitles are deterministic post overlays",
+        "finish": "aged paper, heavy halftone, high contrast and slight print misregistration",
+        "mood": "energetic, tactile and editorial",
+        "motion_energy": "punchy",
+        "materials": ["broadsheet newsprint", "halftone photographic cutouts", "torn article strips without readable copy", "paper tape", "shallow real-paper shadows"],
+        "background_props": ["blank newspaper columns", "evidence photos", "arrows", "document fragments", "stamp shapes"],
+        "evidence_objects": ["documents", "devices", "network diagrams", "comparison cards", "quoted phrases rendered in post"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical front-page feature with a protected presenter or metaphor in the middle 70 percent and clear title and subtitle zones",
+          "16:9": "wide newspaper feature spread with a protected subject zone and evidence arranged across columns",
+          "1:1": "square editorial tile with one large photograph or metaphor and two broad newsprint strips",
+          "3:4": "portrait front-page hierarchy with one dominant subject and generous lower-third space"
+        },
+        "motion_grammar": ["article-strip slide", "evidence-photo settle", "single-axis parallax", "stamp-shaped accent landing away from faces and hands"],
+        "negative_prompt": ["real newspaper mastheads, copied layouts or fabricated headlines", "logos, watermarks or readable pseudo-articles", "generated Chinese subtitles", "internal discontinuity or unstable reframing", "face, skin or hair redrawn as halftone print"]
+      }
+    },
+    {
+      "id": "gilded-deco",
+      "label": "鎏金装饰艺术拼贴",
+      "recommended_topics": ["奢侈品", "香水", "腕表", "品牌传承", "高端设计"],
+      "keywords": ["luxury", "perfume", "watch", "heritage", "design", "奢侈", "香水", "腕表", "传承", "高端"],
+      "supported_tracks": ["a-roll", "b-roll-template", "c-roll", "full-explainer"],
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "narration_profile": {
+        "id": "gilded-deco-narration-v1",
+        "prompt_signature": "NARRATION_LOCK:gilded-deco-narration-v1",
+        "tone": "poised, understated and precise",
+        "pace": "slow-medium with controlled pauses",
+        "cadence": "economical sentences with quiet emphasis",
+        "emphasis": "craft, provenance, material detail and legacy",
+        "avoid": ["breathy luxury cliché", "status worship or exaggerated exclusivity"]
+      },
+      "style": {
+        "prompt_signature": "THEME_LOCK:gilded-deco",
+        "distinctiveness": {
+          "prompt_signature": "DISTINCTIVENESS_LOCK:gilded-deco-v1",
+          "required_visual_tokens": ["bilateral stepped frame symmetry", "thin champagne-foil ray", "centered museum-vitrine subject", "fine charcoal keyline arch"],
+          "forbidden_neighbor_tokens": ["blank newspaper column grid", "ink-line contour drawing", "blank cinnabar seal block"],
+          "palette_hierarchy": "aged cream and charcoal occupy at least four fifths of the frame; champagne gold stays below one fifth; oxblood appears as one optional micro-accent",
+          "shape_language": "bilateral symmetry, stepped Deco arches, thin geometric frames and a centered object with generous ceremonial breathing room",
+          "rendering_rule": "keep foil accents thin, matte and materially distinct from paper while photography uses fine halftone; prohibit torn broadsheet columns, tape and coarse black newsprint texture",
+          "typography_signature": "one centered generic high-contrast editorial serif title with very wide tracking and no condensed newspaper treatment"
+        },
+        "idiom": "original 1920s Art Deco luxury-editorial paper collage with restrained foil accents",
+        "palette": ["#EFE2C6", "#C4A05A", "#242321", "#7A6333", "#6D2835"],
+        "palette_description": "aged cream, champagne gold, charcoal, muted deep gold and optional oxblood",
+        "typography_policy": "generic high-contrast editorial serif forms with wide tracking for one approved short English title; render Chinese, product data and labels in post",
+        "finish": "champagne foil paper, fine halftone, aged paper grain and subtle registration error",
+        "mood": "luxurious, calm and museum-like",
+        "motion_energy": "calm",
+        "materials": ["aged cream stock", "champagne foil paper", "charcoal geometric frames", "fine halftone photography", "soft controlled shadows"],
+        "background_props": ["deco arches", "thin geometric frames", "blank French-newspaper-like strips", "material swatches", "restrained foil rays"],
+        "evidence_objects": ["product silhouettes", "craft tools", "material samples", "heritage timelines", "comparison cards"],
+        "composition_by_aspect_ratio": {
+          "9:16": "vertical luxury press-page composition with one dominant subject, symmetrical support geometry and wide label-safe zones",
+          "16:9": "wide museum-vitrine editorial spread with one primary subject and restrained side evidence",
+          "1:1": "square deco frame with one central object or metaphor and ample breathing room",
+          "3:4": "portrait luxury catalog page with a centered subject and a protected caption band"
+        },
+        "motion_grammar": ["foil card slow slide", "geometric frame settle", "very subtle background parallax", "long stable closing hold"],
+        "negative_prompt": ["copied luxury campaigns, trademarks or packaging", "invented product labels or claims", "excessive gold, sparkle or nightclub lighting", "liquid simulation or glossy 3D", "product, face or label redraw"]
+      }
+    }
+  ]
+}

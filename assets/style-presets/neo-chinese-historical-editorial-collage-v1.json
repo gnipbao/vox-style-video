@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "id": "neo-chinese-historical-editorial-collage-v1",
+  "label": "新中式历史编辑拼贴",
+  "supported_aspect_ratios": ["9:16", "16:9"],
+  "recommended_storyboard": {
+    "reference_pack_mode": "first-last",
+    "frame_roles": ["opening", "closing"],
+    "text_modes": ["adaptive-integrated"],
+    "recommended_text_mode": "adaptive-integrated"
+  },
+  "style": {
+    "topic_selection_reason": "Chinese history and technology topics benefit from ink-line evidence objects, fibrous paper, restrained woodblock grain and route-map logic without replacing the Vox explanatory core.",
+    "topic_motifs": [
+      "route-map threads and blank evidence nodes",
+      "ink-line historical figures and craft tools",
+      "scroll, artifact, architecture and archival document fragments",
+      "seal shapes used as non-text graphic accents"
+    ],
+    "topic_avoid": [
+      "generic dragon or phoenix decoration, gold-heavy guochao, imperial-luxury poster styling, fantasy wuxia lighting, indiscriminate calligraphy and fake readable Chinese text"
+    ],
+    "visual_identity": "contemporary new-Chinese historical editorial collage inside a Vox explanatory system",
+    "palette": ["#F1E3C2", "#1C1917", "#A4372C", "#C68B39", "#263F63"],
+    "paper": "warm fibrous cream paper, torn archival edges, visible plant fibers, restrained woodblock grain, indigo and cinnabar cardstock",
+    "halftone": "fine charcoal halftone and restrained woodblock-like line grain at one consistent scale",
+    "shadow": "shallow soft lower-right paper shadows with one consistent direction",
+    "subject_treatment": "black or sepia ink-line historical figures, tools, architecture and artifacts isolated as paper cutouts with one consistent warm-cream keyline",
+    "composition": "aspect-ratio-resolved editorial composition",
+    "composition_by_aspect_ratio": {
+      "9:16": "vertical asymmetric historical magazine hierarchy with one dominant evidence object, stacked process or route logic, protected top and lower-third zones, and a 10% safe area",
+      "16:9": "horizontal asymmetric magazine spread with left-to-right process or route logic, one dominant evidence object, supporting cards, protected lower-third space and a 10% safe area"
+    },
+    "typography_policy": "integrate concise exact Chinese, English, or bilingual titles, dates, place names, route labels, numbers and CTA on generated opening and closing beats; keep ungenerated middle beats and self-explanatory boundary frames free of invented lettering",
+    "motion_grammar": [
+      "paper tear reveal",
+      "ink-line subject cutout push-in",
+      "route thread draw-on",
+      "evidence card slide",
+      "scroll or paper-sheet bridge transition"
+    ],
+    "narrator": "calm, curious Chinese documentary narrator at a precise conversational pace",
+    "negative_prompt": [
+      "photorealistic cinematic reenactment",
+      "glossy 3D render",
+      "gold-heavy guochao poster",
+      "fantasy wuxia lighting",
+      "fake readable Chinese or foreign text",
+      "style drift between frames"
+    ],
+    "alignment_rules": [
+      "reuse all three style signatures in every storyboard and video prompt",
+      "resolve composition from the selected project aspect ratio before prompt generation",
+      "attach exactly the matching clip's opening and closing frames to its video request"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "registry_version": "1.0",
+  "profiles": [
+    {
+      "id": "papercraft-diorama-stop-motion-v1",
+      "prompt_signature": "PAPERCRAFT_PHYSICS_LOCK:papercraft-diorama-stop-motion-v1",
+      "scope": "full-explainer",
+      "activation": "explicit-opt-in",
+      "file": "papercraft-diorama-stop-motion-v1.json"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.2",
+  "pack": {
+    "slug": "untitled-broll-pack",
+    "title": "Untitled Vox editorial B-roll pack",
+    "language": "zh-CN",
+    "mode": "b-roll-template",
+    "aspect_ratio": "9:16",
+    "target_resolution": {"width": 1080, "height": 1920}
+  },
+  "narrative": {
+    "arc": "how_it_works",
+    "central_claim": "Replace with the one claim the complete B-roll sequence must make clear.",
+    "fact_table": [
+      {
+        "id": "fact-01",
+        "claim": "Replace with a user-provided or verified fact used by one or more items.",
+        "status": "user-provided",
+        "source": "user brief"
+      }
+    ],
+    "text_policy": "post-deterministic"
+  },
+  "generation": {
+    "mode": "manual-guided",
+    "browser_automation": "disabled",
+    "provider": "google-flow",
+    "model": "gemini-omni-flash",
+    "budget_unit": "credits",
+    "budget": 0,
+    "spent": 0,
+    "cost_per_generation": 0,
+    "retry_allowance": 0
+  },
+  "delivery": {
+    "duration_seconds": 5,
+    "total_duration_seconds": 5,
+    "fps": 24,
+    "audio": "none",
+    "codec": "h264",
+    "container": "mp4"
+  },
+  "style": {
+    "base_style_id": "vox-editorial-core-v1",
+    "broll_style_id": "halftone-paper-collage-assembly-v1",
+    "base_prompt_signature": "VOX_CORE_LOCK:vox-editorial-core-v1",
+    "broll_prompt_signature": "BROLL_STYLE_LOCK:halftone-paper-collage-assembly-v1",
+    "theme_registry_version": "1.0",
+    "theme_id": "newsprint-editorial",
+    "theme_prompt_signature": "THEME_LOCK:newsprint-editorial",
+    "visual_identity": "original editorial paper collage with flat color fields, halftone evidence cutouts and restrained tactile assembly motion",
+    "materials": [
+      "flat uncoated paper color field",
+      "black-and-white halftone photographic cutouts",
+      "colored cardstock accents",
+      "warm-cream keylines",
+      "shallow paper shadows"
+    ],
+    "motion_grammar": [
+      "assemble from empty",
+      "one separable group enters at a time",
+      "each group enters, makes brief physical contact, rebounds subtly, presses flat, settles, and locks before the next group begins",
+      "foundation before subject before connectors before result",
+      "hold the approved final composition"
+    ],
+    "negative_prompt": [
+      "text, numerals, logos, watermark, UI or subtitles",
+      "camera movement, zoom, scene cuts, morphing or fade-in",
+      "glossy 3D, photoreal environment or unapproved new objects",
+      "paper aging, kraft substitution, yellowing, heavy wrinkles, dirt or stains outside the selected theme and approved still"
+    ]
+  },
+  "handoff": {
+    "root": "broll",
+    "gate1_proposals": "broll/gate-1-metaphors.md",
+    "gate2_checklist": "broll/gate-2-still-checklist.md",
+    "gate3_jobs": "broll/omni-jobs.json",
+    "video_generation_guide": "broll/video-generation-guide.md",
+    "gate2_qa": "broll/gate-2-qa.md",
+    "gate3_qa": "broll/gate-3-qa.md"
+  },
+  "items": [
+    {
+      "id": "broll-01",
+      "duration_seconds": 5,
+      "narrative_role": "mechanism",
+      "fact_refs": ["fact-01"],
+      "voiceover": "Replace with one short spoken line of roughly five seconds.",
+      "meaning": "Replace with the single idea the viewer should understand.",
+      "emotion": "curious",
+      "visual_thesis": "Replace with one visual metaphor that can be read without text.",
+      "action_verb": "assemble",
+      "objects": ["foundation object", "main subject", "connector"],
+      "palette": {
+        "background_hex": "#2D6A64",
+        "accent_colors": ["#F2E3BD", "#D95D39"]
+      },
+      "assembly_order": ["foundation object", "main subject", "connector"],
+      "post_text": [],
+      "approvals": {
+        "metaphor": "planned",
+        "still": "planned",
+        "video": "planned"
+      },
+      "artifacts": {
+        "visual_spec": "broll/broll-01/visual-spec.json",
+        "still_prompt": "broll/broll-01/still-prompt.md",
+        "approved_still": "broll/broll-01/frames/last-frame.png",
+        "empty_first_frame": "broll/broll-01/frames/first-frame.png",
+        "video_prompt": "broll/broll-01/video-prompt.md",
+        "output_video": "broll/broll-01/final-5s-noaudio.mp4",
+        "contact_sheet": "broll/broll-01/contact-sheet.jpg",
+        "actual_first_frame": "broll/broll-01/actual-first-frame.png",
+        "actual_last_frame": "broll/broll-01/actual-last-frame.png",
+        "end_frame_comparison": "broll/broll-01/end-frame-comparison.jpg"
+      }
+    }
+  ]
+}

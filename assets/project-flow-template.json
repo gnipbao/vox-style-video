@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.6",
+  "project": {
+    "slug": "untitled-flow-explainer",
+    "title": "Untitled Google Flow editorial explainer",
+    "language": "zh-CN",
+    "orientation": "vertical",
+    "aspect_ratio": "9:16",
+    "target_resolution": {"width": 1080, "height": 1920},
+    "target_duration_seconds": 30,
+    "mode": "faceless",
+    "flow_project_url": ""
+  },
+  "generation": {
+    "provider": "google-flow",
+    "model": "gemini-omni-flash",
+    "budget_unit": "credits",
+    "credit_budget": 75,
+    "credits_spent": 0,
+    "credits_per_generation": 0,
+    "outputs_per_request": 1,
+    "retry_allowance": 2
+  },
+  "storyboard": {
+    "provider": "built-in-imagegen",
+    "model": "gpt-image-2",
+    "budget_unit": "generations",
+    "credit_budget": 8,
+    "credits_spent": 0,
+    "credits_per_generation": 1,
+    "outputs_per_prompt": 1,
+    "retry_allowance": 2,
+    "generation_mode": "first-last-per-clip",
+    "aspect_ratio_strategy": "match-project",
+    "style_source": "project.style",
+    "style_anchor_image": "storyboards/images/style-anchor.png",
+    "reference_contact_sheet": "",
+    "video_reference_policy": "attach-accepted-storyboards",
+    "text_mode": "adaptive-integrated",
+    "text_language": "auto",
+    "reference_pack_mode": "first-last"
+  },
+  "creative": {
+    "audience": "Replace with the target audience",
+    "single_claim": "Replace with one verifiable claim",
+    "evidence": [
+      "Replace with a source-backed fact or user-confirmed premise"
+    ],
+    "cta": "Replace with one clear action",
+    "must_say": [],
+    "forbidden_claims": []
+  },
+  "director": {
+    "contract_version": "vox-director-plan-v1",
+    "arc": "how_it_works",
+    "selection_reason": "Replace with why this arc best reveals the approved claim and evidence.",
+    "hook_type": "pattern_interrupt",
+    "ending": "loop_close",
+    "coverage_policy": "at-least-two-framing-types-per-clip",
+    "camera_variation_policy": "not-all-clips-identical"
+  },
+  "style": {
+    "style_id": "vox-editorial-core-v1--newsprint-editorial",
+    "prompt_signature": "STYLE_LOCK:vox-editorial-core-v1--newsprint-editorial",
+    "core_style_id": "vox-editorial-core-v1",
+    "core_prompt_signature": "VOX_CORE_LOCK:vox-editorial-core-v1",
+    "core_invariants": [
+      "claim-first explanatory storytelling with one dominant idea per scene",
+      "asymmetric editorial grids with clear focal hierarchy and protected negative space",
+      "layered paper cutouts, restrained print texture, consistent keylines, and shallow directional shadows",
+      "maps, charts, arrows, labels, timelines, and visual relationships used as evidence-bearing graphics",
+      "a limited palette built from one neutral paper tone, two topic colors, and one high-contrast accent",
+      "flat overhead staging, restrained 2.5D parallax, and tactile paper-motion transitions instead of cinematic realism",
+      "critical wording, numbers, labels, and calls to action use an explicit per-beat typography contract with exact language and readable hierarchy"
+    ],
+    "theme_registry_version": "1.0",
+    "theme_id": "newsprint-editorial",
+    "theme_prompt_signature": "THEME_LOCK:newsprint-editorial",
+    "narration_profile_id": "newsprint-editorial-narration-v1",
+    "narration_prompt_signature": "NARRATION_LOCK:newsprint-editorial-narration-v1",
+    "theme_selection_mode": "auto-from-brief",
+    "theme_selection_reason": "Use newsprint-editorial as the safe default, then confirm or replace it from the same 10-theme registry after analyzing the content domain, era, evidence type and emotional register.",
+    "topic_motifs": ["select topic-specific evidence objects", "select one recurring visual metaphor"],
+    "topic_avoid": ["decorative theme cues that weaken factual clarity or override the Vox editorial core"],
+    "visual_identity": "original mid-century front-page news-feature editorial paper collage inside an original claim-first editorial information system",
+    "palette": ["#F1E4C4", "#8F2D24", "#D2A637", "#232323", "#D8CBA8"],
+    "paper": "broadsheet newsprint; halftone photographic cutouts; torn article strips without readable copy; paper tape; shallow real-paper shadows",
+    "halftone": "aged paper, heavy halftone, high contrast and slight print misregistration",
+    "shadow": "soft lower-right paper shadow with shallow depth",
+    "subject_treatment": "photographic or ink-line subjects isolated as paper cutouts with one consistent cream keyline",
+    "composition": "vertical front-page feature with a protected presenter or metaphor in the middle 70 percent and clear title and subtitle zones",
+    "typography_policy": "generic bold condensed news headline treatment for approved short English words; Chinese keywords, titles, dates and subtitles are deterministic post overlays",
+    "motion_grammar": ["article-strip slide", "evidence-photo settle", "single-axis parallax", "stamp-shaped accent landing away from faces and hands"],
+    "narrator": "NARRATION_LOCK:newsprint-editorial-narration-v1; tone: calm, curious and evidence-first editorial; pace: conversational-medium; cadence: clear setup, sourced turn and concise implication; emphasize: verified facts, contrasts and why-it-matters; avoid: sensational newsreader voice, false balance or fabricated certainty; preserve the project's declared language and factual wording",
+    "negative_prompt": ["real newspaper mastheads, copied layouts or fabricated headlines", "logos, watermarks or readable pseudo-articles", "generated Chinese subtitles", "internal discontinuity or unstable reframing", "face, skin or hair redrawn as halftone print"],
+    "alignment_rules": [
+      "reuse the composite style lock, Vox core lock, and selected registered theme lock in every image2 storyboard prompt and every video prompt",
+      "make the first accepted image2 frame the style anchor for all later storyboard frames",
+      "attach exactly the accepted opening and closing image2 frames to the matching Omni video request"
+    ]
+  },
+  "assets": [],
+  "audio": {
+    "strategy": "native_then_replace_if_needed",
+    "master_voice_path": ""
+  },
+  "manual_handoff": {
+    "mode": "manual-guided",
+    "browser_automation": "disabled",
+    "storyboard_script": "handoff/storyboard-script.md",
+    "video_generation_guide": "handoff/video-generation-guide.md",
+    "download_manifest": "handoff/download-manifest.json",
+    "storyboard_download_dir": "downloads/storyboards",
+    "video_download_dir": "downloads/videos",
+    "storyboard_ingest_report": "handoff/storyboard-ingest-report.json",
+    "video_ingest_report": "handoff/video-ingest-report.json",
+    "filename_policy": "id-with-target-extension",
+    "duration_tolerance_seconds": 1.0
+  },
+  "production_gate": {
+    "gate_version": "vox-production-gate-v1",
+    "motion_contract_required": true,
+    "storyboard_acceptance_required": true,
+    "visible_cost_confirmation_required": true,
+    "prompt_replay_required": true,
+    "prompt_replay_mode": "canonical-exact-v1",
+    "director_contract_required": true,
+    "material_provenance_required": true
+  },
+  "clips": [
+    {
+      "id": "clip-01",
+      "purpose": "hook-and-problem",
+      "duration_seconds": 10,
+      "voiceover": "Replace with the exact opening narration.",
+      "motion_contract": {
+        "opening_state": "clean approved opening storyboard composition with one stable foundation layer",
+        "closing_state": "approved question composition settled as a stable bridge frame",
+        "camera_policy": "locked-overhead",
+        "transition_out": "stable-bridge",
+        "closing_hold_seconds": 2,
+        "max_simultaneous_actions": 1,
+        "forbidden_motion": ["full-frame fade-in of a completed composition", "generic slow zoom or floating drift", "scene cuts, morphing, or unapproved new objects"]
+      },
+      "beats": [
+        {"start": 0, "end": 3, "anchor": "opening phrase", "visual": "pattern-breaking opening collage", "framing": "system-wide", "onscreen_text": "Replace with a short exact opening headline", "text_layout": "one dominant torn-paper headline card inside the 10% safe area", "motion": {"layer_group": "opening foundation", "entry": "paper field and dominant subject snap into a readable composition", "action": "establish one pattern-breaking visual state", "settle": "lock the foundation before the problem layer enters", "energy": "high"}},
+        {"start": 3, "end": 7, "anchor": "problem phrase", "visual": "concrete consequence rendered as a diagram", "framing": "subject", "motion": {"layer_group": "problem diagram", "entry": "evidence cutouts slide in from one consistent direction", "action": "connect cause and consequence with one arrow draw-on", "settle": "pause on the completed relationship", "energy": "medium"}},
+        {"start": 7, "end": 10, "anchor": "question phrase", "visual": "open question settling into a bridge frame", "framing": "detail", "motion": {"layer_group": "question bridge", "entry": "one accent card replaces the problem label", "action": "reframe the diagram around the open question", "settle": "hold the exact approved closing composition for the bridge", "energy": "key-reveal"}}
+      ],
+      "storyboard_frames": [
+        {"id": "clip-01-opening", "beat_index": 0, "prompt_file": "storyboards/prompts/clip-01-opening.md", "image_file": "storyboards/images/style-anchor.png", "status": "planned"},
+        {"id": "clip-01-closing", "beat_index": 2, "prompt_file": "storyboards/prompts/clip-01-closing.md", "image_file": "storyboards/images/clip-01-closing.png", "status": "planned"}
+      ],
+      "references": [],
+      "prompt_file": "prompts/clip-01.md",
+      "output_file": "renders/clip-01.mp4",
+      "bridge_frame": "bridges/clip-01-end.png",
+      "status": "planned"
+    },
+    {
+      "id": "clip-02",
+      "purpose": "mechanism-and-turn",
+      "duration_seconds": 10,
+      "voiceover": "Replace with the exact mechanism narration.",
+      "motion_contract": {
+        "opening_state": "approved bridge composition inherited from the prior clip",
+        "closing_state": "approved solution reveal settled as a stable bridge frame",
+        "camera_policy": "restrained-parallax",
+        "transition_out": "stable-bridge",
+        "closing_hold_seconds": 2,
+        "max_simultaneous_actions": 1,
+        "forbidden_motion": ["full-frame fade-in of a completed composition", "generic slow zoom or floating drift", "scene cuts, morphing, or unapproved new objects"]
+      },
+      "beats": [
+        {"start": 0, "end": 3, "anchor": "cause phrase", "visual": "cause-and-effect diagram begins", "framing": "subject", "motion": {"layer_group": "causal foundation", "entry": "the prior bridge remains while one causal layer unfolds", "action": "draw the first directional relationship", "settle": "hold the readable starting mechanism", "energy": "medium"}},
+        {"start": 3, "end": 7, "anchor": "insight phrase", "visual": "key mechanism becomes visible", "framing": "detail", "motion": {"layer_group": "mechanism evidence", "entry": "one evidence group slides beneath the causal layer", "action": "reveal the mechanism through a single controlled rearrangement", "settle": "pause after the relationship becomes legible", "energy": "key-reveal"}},
+        {"start": 7, "end": 10, "anchor": "turn phrase", "visual": "solution reveal settles into a bridge frame", "framing": "system-wide", "motion": {"layer_group": "solution bridge", "entry": "solution cutout enters on the established axis", "action": "replace the problem marker with the solution marker", "settle": "hold the exact approved solution composition for the bridge", "energy": "high"}}
+      ],
+      "storyboard_frames": [
+        {"id": "clip-02-opening", "beat_index": 0, "prompt_file": "storyboards/prompts/clip-02-opening.md", "image_file": "storyboards/images/clip-02-opening.png", "status": "planned"},
+        {"id": "clip-02-closing", "beat_index": 2, "prompt_file": "storyboards/prompts/clip-02-closing.md", "image_file": "storyboards/images/clip-02-closing.png", "status": "planned"}
+      ],
+      "references": [],
+      "prompt_file": "prompts/clip-02.md",
+      "output_file": "renders/clip-02.mp4",
+      "bridge_frame": "bridges/clip-02-end.png",
+      "status": "planned"
+    },
+    {
+      "id": "clip-03",
+      "purpose": "proof-and-action",
+      "duration_seconds": 10,
+      "voiceover": "Replace with the exact proof and closing narration.",
+      "motion_contract": {
+        "opening_state": "approved solution bridge inherited from the prior clip",
+        "closing_state": "approved closing composition with protected deterministic CTA space",
+        "camera_policy": "locked-overhead",
+        "transition_out": "clean-close",
+        "closing_hold_seconds": 2,
+        "max_simultaneous_actions": 1,
+        "forbidden_motion": ["full-frame fade-in of a completed composition", "generic slow zoom or floating drift", "scene cuts, morphing, or unapproved new objects"]
+      },
+      "beats": [
+        {"start": 0, "end": 3, "anchor": "example phrase", "visual": "product or example enters as a photographic cutout", "framing": "subject", "motion": {"layer_group": "proof subject", "entry": "example cutout pushes in along one shallow paper plane", "action": "place the example beside the existing mechanism", "settle": "lock both objects into a comparison-ready grid", "energy": "medium"}},
+        {"start": 3, "end": 7, "anchor": "result phrase", "visual": "result comparison resolves", "framing": "detail", "motion": {"layer_group": "result comparison", "entry": "one result card slides into the protected comparison area", "action": "resolve before and after with one divider movement", "settle": "pause on the evidence-bearing comparison", "energy": "key-reveal"}},
+        {"start": 7, "end": 10, "anchor": "closing phrase", "visual": "clean closing composition with an optional exact CTA", "framing": "system-wide", "motion": {"layer_group": "closing action", "entry": "nonessential evidence layers fold away", "action": "leave one focal subject and a protected CTA region", "settle": "hold the exact approved closing composition and preserve any approved CTA lettering", "energy": "low"}}
+      ],
+      "storyboard_frames": [
+        {"id": "clip-03-opening", "beat_index": 0, "prompt_file": "storyboards/prompts/clip-03-opening.md", "image_file": "storyboards/images/clip-03-opening.png", "status": "planned"},
+        {"id": "clip-03-closing", "beat_index": 2, "prompt_file": "storyboards/prompts/clip-03-closing.md", "image_file": "storyboards/images/clip-03-closing.png", "status": "planned"}
+      ],
+      "references": [],
+      "prompt_file": "prompts/clip-03.md",
+      "output_file": "renders/clip-03.mp4",
+      "bridge_frame": "",
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "id": "retro-pop-comic-editorial-collage-v1",
+  "label": "复古杂志／美漫编辑拼贴",
+  "supported_aspect_ratios": ["9:16", "16:9"],
+  "recommended_storyboard": {
+    "reference_pack_mode": "first-last",
+    "frame_roles": ["opening", "closing"],
+    "text_modes": ["adaptive-integrated"],
+    "recommended_text_mode": "adaptive-integrated"
+  },
+  "style": {
+    "topic_selection_reason": "A high-energy explanatory format benefits from saturated chapter fields, torn headline cards, comic keylines, halftone evidence cutouts and rapid magazine-page transitions.",
+    "topic_motifs": [
+      "oversized torn-paper headline cards",
+      "evidence cutouts with a thick black contour and a second warm-cream keyline",
+      "Ben-Day halftone fields, newsprint scraps, masking tape and geometric bursts",
+      "comic hands, arrows and diagram objects used as narration punctuation"
+    ],
+    "topic_avoid": [
+      "copied reference titles, brand marks, proprietary typefaces, exact frames, glossy 3D, cinematic depth of field, pastel watercolor and dense microtext"
+    ],
+    "visual_identity": "high-saturation retro magazine and American-comic editorial collage with original evidence objects, bold tactile headline cards and fast chapter color changes",
+    "palette": ["#F4E8C8", "#141414", "#C83A2B", "#D7A928", "#2D9EB3"],
+    "paper": "torn warm-cream matte paper, coarse newsprint scraps, masking tape, screen-print ink, photocopy grain and saturated cardstock",
+    "halftone": "bold black comic contour, secondary warm-cream keyline, medium Ben-Day dots, sparse misregistration and restrained screen-print grain",
+    "shadow": "shallow hard-edged lower-right paper shadow with consistent 2.5D separation",
+    "subject_treatment": "photographic or illustrated evidence cutouts with a thick black contour, a second cream keyline, flat color and comic shading; never glossy photorealism",
+    "composition": "aspect-ratio-resolved editorial composition",
+    "composition_by_aspect_ratio": {
+      "9:16": "vertical magazine-cover hierarchy with one dominant torn headline card, one large evidence object, two to four supporting accents, clear top-to-bottom reading order and a 10% safe area",
+      "16:9": "wide asymmetric editorial spread with one dominant headline block, one large evidence object, supporting cutouts arranged left-to-right, protected lower-third space and a 10% safe area"
+    },
+    "typography_policy": "adapt exact integrated typography on generated opening and closing beats: use one large headline or at most three short labels when text improves comprehension; keep ungenerated middle beats and visual-only frames free of invented glyphs",
+    "motion_grammar": [
+      "torn headline card snap or slide",
+      "evidence cutout pop-in with restrained 2.5D push-in",
+      "halftone field wipe between chapter palettes",
+      "geometric accent scale pop",
+      "full paper wipe or hard collage cut for text-state changes"
+    ],
+    "narrator": "curious editorial narrator at a crisp medium-fast pace with one continuous vocal identity",
+    "negative_prompt": [
+      "copied titles, logos, brands, proprietary fonts or exact reference frames",
+      "malformed, mirrored, duplicated or pseudo-characters",
+      "automatic subtitles, long body text, microcopy or invented labels",
+      "photorealistic cinematic reenactment, glossy 3D or shallow depth of field",
+      "pastel watercolor, sterile corporate minimalism or inconsistent outlines"
+    ],
+    "alignment_rules": [
+      "reuse all three style signatures in every storyboard and video prompt",
+      "resolve composition from the selected project aspect ratio before prompt generation",
+      "attach exactly the matching clip's opening and closing frames to its video request"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "slug": "untitled-aroll-project",
+    "title": "Untitled A-roll talking-head restyle",
+    "language": "zh-CN",
+    "mode": "a-roll",
+    "source_video": "/absolute/path/to/source-talking-head.mp4",
+    "aspect_ratio": "9:16",
+    "target_resolution": {"width": 1080, "height": 1920},
+    "fps": 30,
+    "rights_confirmed": false,
+    "aspect_reframe_confirmed": false
+  },
+  "generation": {
+    "mode": "manual-guided",
+    "browser_automation": "disabled",
+    "provider": "google-flow",
+    "model": "gemini-omni-flash-video-edit",
+    "budget_unit": "credits",
+    "budget": 0,
+    "spent": 0,
+    "cost_per_generation": 0,
+    "retry_allowance": 0,
+    "max_segment_duration_seconds": 9.5
+  },
+  "audio": {
+    "policy": "restore-source-audio",
+    "generated_audio": "discard",
+    "codec": "aac"
+  },
+  "style": {
+    "base_style_id": "vox-editorial-core-v1",
+    "base_prompt_signature": "VOX_CORE_LOCK:vox-editorial-core-v1",
+    "theme_registry_version": "1.0",
+    "theme_id": "newsprint-editorial",
+    "theme_prompt_signature": "THEME_LOCK:newsprint-editorial",
+    "presenter_lock_id": "photographic-paper-cutout-v1",
+    "presenter_prompt_signature": "PRESENTER_LOCK:photographic-paper-cutout-v1",
+    "visual_identity": "the real presenter remains a photographic paper-cutout sticker while only the silhouette edge, background and props become editorial paper collage",
+    "protected_regions": ["face", "skin", "hair", "eyes", "mouth", "hands"],
+    "negative_prompt": [
+      "face, skin or hair redraw, repaint, halftone, ink or illustration texture",
+      "identity, expression, lip movement, eye-line, gesture, timing or framing drift",
+      "background props covering the face or hands",
+      "generated subtitles, pseudo-Chinese, logos or watermarks",
+      "internal discontinuity, unstable reframing, body-background fusion or changing perspective"
+    ]
+  },
+  "text": {
+    "mode": "post-deterministic",
+    "language": "zh-CN"
+  },
+  "handoff": {
+    "root": "aroll",
+    "segment_plan": "aroll/segment-plan.md",
+    "jobs": "aroll/video-edit-jobs.json",
+    "video_generation_guide": "aroll/video-generation-guide.md",
+    "qa_report": "aroll/qa-report.md",
+    "download_dir": "aroll/downloads",
+    "normalized_dir": "aroll/normalized",
+    "output_video": "aroll/output/final.mp4"
+  },
+  "segments": [
+    {
+      "id": "a01",
+      "start_seconds": 0,
+      "end_seconds": 5,
+      "transcript": "Replace with the exact spoken words in this natural-language segment.",
+      "content_beats": ["Replace with one optional background prop or evidence action."],
+      "post_text": [],
+      "approvals": {
+        "plan": "planned",
+        "video": "planned"
+      },
+      "artifacts": {
+        "source_segment": "aroll/a01/source.mp4",
+        "video_prompt": "aroll/a01/video-prompt.md",
+        "downloaded_video": "aroll/downloads/a01.mp4",
+        "review_sheet": "aroll/a01/review-first-middle-last.png",
+        "normalized_clip": "aroll/normalized/a01.mp4"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "presets": [
+    {
+      "id": "neo-chinese-historical-editorial-collage-v1",
+      "label": "新中式历史编辑拼贴",
+      "path": "neo-chinese-historical-editorial-collage-v1.json",
+      "supported_aspect_ratios": ["9:16", "16:9"],
+      "status": "built-in"
+    },
+    {
+      "id": "retro-pop-comic-editorial-collage-v1",
+      "label": "复古杂志／美漫编辑拼贴",
+      "path": "retro-pop-comic-editorial-collage-v1.json",
+      "supported_aspect_ratios": ["9:16", "16:9"],
+      "status": "built-in"
+    }
+  ]
+}

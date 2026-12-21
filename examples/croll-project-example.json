@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "slug": "knowledge-builder-portrait",
+    "title": "个人知识系统 C-roll 人像插入段",
+    "language": "zh-CN",
+    "mode": "c-roll",
+    "subject_type": "portrait",
+    "anchor_photo": "/absolute/path/to/authorized-portrait.png",
+    "aspect_ratio": "9:16",
+    "target_resolution": {"width": 1080, "height": 1920},
+    "fps": 24,
+    "total_duration_seconds": 10,
+    "rights_confirmed": true
+  },
+  "generation": {
+    "mode": "manual-guided",
+    "browser_automation": "disabled",
+    "keyframe": {"route": "manual-ui", "provider": "unselected", "model": "unselected", "ui_selection_confirmed": false, "budget_unit": "generations", "budget": 4, "spent": 0, "cost_per_generation": 1, "retry_allowance": 2},
+    "video": {"provider": "google-flow", "model": "gemini-omni-flash", "budget_unit": "credits", "budget": 4, "spent": 0, "cost_per_generation": 1, "retry_allowance": 2, "max_shot_duration_seconds": 10}
+  },
+  "subject": {
+    "description": "一位面向镜头的自由职业知识工作者",
+    "identity_or_product_name": "用户授权肖像中的人物",
+    "wardrobe_lock": "奶油色针织上衣和炭灰长裤",
+    "label_lock": [],
+    "no_readable_label_confirmed": false,
+    "protected_attributes": ["face", "skin", "hair", "facial features", "expression", "eye-line"],
+    "allowed_motion": "neck-down-paper-doll-only",
+    "anchor_lock_id": "portrait-photo-anchor-v1",
+    "anchor_prompt_signature": "CROLL_ANCHOR_LOCK:portrait-photo-anchor-v1",
+    "freeze_prompt_signature": "CROLL_FREEZE_LOCK:portrait-photo-anchor-v1"
+  },
+  "style": {
+    "base_style_id": "vox-editorial-core-v1",
+    "base_prompt_signature": "VOX_CORE_LOCK:vox-editorial-core-v1",
+    "theme_registry_version": "1.0",
+    "theme_id": "american-retro",
+    "theme_prompt_signature": "THEME_LOCK:american-retro",
+    "visual_identity": "像素忠实的摄影人脸贴纸与颈部以下纸偶身体置于美式复古编辑拼贴世界",
+    "negative_prompt": ["face, skin or hair redraw", "expression or eye-line change", "wardrobe drift", "generated text", "camera orbit or glossy 3D"]
+  },
+  "text": {"mode": "post-deterministic", "language": "zh-CN"},
+  "handoff": {
+    "root": "croll",
+    "plan": "croll/shot-plan.md",
+    "keyframe_jobs": "croll/keyframe-edit-jobs.json",
+    "video_jobs": "croll/video-jobs.json",
+    "generation_guide": "croll/generation-guide.md",
+    "qa_report": "croll/qa-report.md",
+    "download_dir": "croll/downloads",
+    "normalized_dir": "croll/normalized",
+    "output_video": "croll/output/final.mp4"
+  },
+  "shots": [
+    {
+      "id": "c01",
+      "duration_seconds": 5,
+      "narration_context": "信息不断进入，但没有固定归档位置。",
+      "visual_goal": "纸偶身体抱着散乱卡片，身后出现一个空档案柜。",
+      "subject_action": "仅让颈部以下纸偶双臂托住三张空白卡片。",
+      "background_action": "空白卡片沿同一方向滑入并停在档案柜前。",
+      "post_text": [{"text": "先固定入口", "start_seconds": 1, "end_seconds": 4.5}],
+      "approvals": {"plan": "approved", "keyframe": "planned", "video": "planned"},
+      "artifacts": {"keyframe_prompt": "croll/c01/keyframe-prompt.md", "keyframe_image": "croll/c01/keyframe.png", "keyframe_review_sheet": "croll/c01/anchor-vs-keyframe.png", "video_prompt": "croll/c01/video-prompt.md", "downloaded_video": "croll/downloads/c01.mp4", "video_review_sheet": "croll/c01/review-first-middle-last.png", "normalized_clip": "croll/normalized/c01.mp4"}
+    },
+    {
+      "id": "c02",
+      "duration_seconds": 5,
+      "narration_context": "当卡片进入同一个结构，信息才开始积累。",
+      "visual_goal": "纸偶身体指向已经排齐的档案卡，摄影人脸保持不变。",
+      "subject_action": "仅让纸偶右臂转向档案卡，脸和头发完全冻结。",
+      "background_action": "三张卡片依次进入网格并稳定停住。",
+      "post_text": [{"text": "再形成结构", "start_seconds": 0.5, "end_seconds": 4.5}],
+      "approvals": {"plan": "approved", "keyframe": "planned", "video": "planned"},
+      "artifacts": {"keyframe_prompt": "croll/c02/keyframe-prompt.md", "keyframe_image": "croll/c02/keyframe.png", "keyframe_review_sheet": "croll/c02/anchor-vs-keyframe.png", "video_prompt": "croll/c02/video-prompt.md", "downloaded_video": "croll/downloads/c02.mp4", "video_review_sheet": "croll/c02/review-first-middle-last.png", "normalized_clip": "croll/normalized/c02.mp4"}
+    }
+  ]
+}

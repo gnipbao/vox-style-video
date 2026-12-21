@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manual-guided Vox editorial B-roll pack (versioned facade)",
+  "description": "Dispatches immutable B-roll pack contracts by schema_version; runtime-only cross-field and gate-state checks remain in validate_broll_pack.py.",
+  "oneOf": [
+    {"$ref": "broll-template-schema-1.0.json"},
+    {"$ref": "broll-template-schema-1.1.json"},
+    {"$ref": "broll-template-schema-1.2.json"}
+  ]
+}

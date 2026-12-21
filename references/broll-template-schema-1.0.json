@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/vox-style-video/broll-template-schema-1.0.json",
+  "title": "Manual-guided Vox editorial B-roll pack",
+  "type": "object",
+  "required": ["schema_version", "pack", "generation", "delivery", "style", "handoff", "items"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "pack": {
+      "type": "object",
+      "required": ["slug", "title", "language", "mode", "aspect_ratio", "target_resolution"],
+      "properties": {
+        "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "title": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 2},
+        "mode": {"const": "b-roll-template"},
+        "aspect_ratio": {"enum": ["9:16", "16:9", "1:1"]},
+        "target_resolution": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": {"type": "integer", "minimum": 1},
+            "height": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": ["mode", "browser_automation", "provider", "model", "budget_unit", "budget", "spent", "cost_per_generation", "retry_allowance"],
+      "properties": {
+        "mode": {"const": "manual-guided"},
+        "browser_automation": {"const": "disabled"},
+        "provider": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "budget_unit": {"enum": ["credits", "generations", "currency"]},
+        "budget": {"type": "number", "minimum": 0},
+        "spent": {"type": "number", "minimum": 0},
+        "cost_per_generation": {"type": "number", "minimum": 0},
+        "retry_allowance": {"type": "integer", "minimum": 0}
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "required": ["duration_seconds", "fps", "audio", "codec", "container"],
+      "properties": {
+        "duration_seconds": {"type": "number", "minimum": 1, "maximum": 10},
+        "fps": {"type": "integer", "minimum": 1, "maximum": 120},
+        "audio": {"const": "none"},
+        "codec": {"type": "string", "minLength": 1},
+        "container": {"const": "mp4"}
+      }
+    },
+    "style": {
+      "type": "object",
+      "required": ["base_style_id", "broll_style_id", "base_prompt_signature", "broll_prompt_signature", "visual_identity", "materials", "motion_grammar", "negative_prompt"],
+      "properties": {
+        "base_style_id": {"type": "string", "minLength": 1},
+        "broll_style_id": {"type": "string", "minLength": 1},
+        "base_prompt_signature": {"type": "string", "minLength": 1},
+        "broll_prompt_signature": {"type": "string", "minLength": 1},
+        "visual_identity": {"type": "string", "minLength": 1},
+        "materials": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "motion_grammar": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "negative_prompt": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "required": ["root", "gate1_proposals", "gate2_checklist", "gate3_jobs", "video_generation_guide", "gate2_qa", "gate3_qa"],
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "voiceover", "meaning", "emotion", "visual_thesis", "action_verb", "objects", "palette", "assembly_order", "approvals", "artifacts"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "voiceover": {"type": "string", "minLength": 1},
+          "meaning": {"type": "string", "minLength": 1},
+          "emotion": {"type": "string", "minLength": 1},
+          "visual_thesis": {"type": "string", "minLength": 1},
+          "action_verb": {"type": "string", "minLength": 1},
+          "objects": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string", "minLength": 1}},
+          "palette": {
+            "type": "object",
+            "required": ["background_hex", "accent_colors"],
+            "properties": {
+              "background_hex": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+              "accent_colors": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}}
+            }
+          },
+          "assembly_order": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string", "minLength": 1}},
+          "approvals": {
+            "type": "object",
+            "required": ["metaphor", "still", "video"],
+            "properties": {
+              "metaphor": {"enum": ["planned", "approved", "revision-needed"]},
+              "still": {"enum": ["planned", "approved", "revision-needed"]},
+              "video": {"enum": ["planned", "approved", "revision-needed", "accepted"]}
+            }
+          },
+          "artifacts": {
+            "type": "object",
+            "required": ["visual_spec", "still_prompt", "approved_still", "empty_first_frame", "video_prompt", "output_video", "contact_sheet"],
+            "additionalProperties": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  }
+}

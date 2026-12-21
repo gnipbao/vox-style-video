@@ -1,0 +1,33 @@
+{
+  "id": "papercraft-diorama-stop-motion-v1",
+  "prompt_signature": "PAPERCRAFT_PHYSICS_LOCK:papercraft-diorama-stop-motion-v1",
+  "scope": "full-explainer",
+  "activation": "explicit-opt-in",
+  "depth_contract": {
+    "foreground_occluder": "one readable paper edge or object may partially occlude the stage",
+    "midground_knowledge_object": "the evidence-bearing subject or mechanism stays readable in the midground",
+    "background_support": "supporting context remains visually subordinate",
+    "far_background_field": "one stable paper field closes the deepest plane",
+    "shadow_interaction": "shadows explain contact and spacing between declared planes"
+  },
+  "mechanisms": ["hinge", "pull-tab", "slider", "rotating-disc"],
+  "mechanism_field_contract": {
+    "stepped_motion": "deliberate-stepped-increments",
+    "micro_rebound": "at-most-one-restrained-after-contact",
+    "settle_lock": "press-flat-settle-before-next-action"
+  },
+  "mechanics_contract": [
+    "use one declared movable paper mechanism per clip",
+    "move in deliberate stepped increments",
+    "pause at readable state changes",
+    "allow at most one restrained micro-rebound after contact",
+    "press flat, settle, and lock before another layer acts"
+  ],
+  "material_provenance": "Use only paper stock, aging, grain, wrinkles and stains approved by the selected theme and accepted style anchor.",
+  "negative_prompt": [
+    "undeclared foreground clutter or extra depth planes",
+    "rubbery deformation, liquid morphing or weightless floating",
+    "unapproved kraft substitution, yellowing, dirt, distress or heavy wrinkles",
+    "simultaneous mechanism actions that hide the explanation"
+  ]
+}

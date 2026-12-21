@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/vox-style-video/project-schema.json",
+  "title": "Manual-Guided Editorial Collage Video Project",
+  "type": "object",
+  "required": ["schema_version", "project", "creative", "style", "assets", "audio", "clips"],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]},
+    "project": {
+      "type": "object",
+      "required": ["slug", "title", "language", "aspect_ratio", "target_duration_seconds", "mode"],
+      "properties": {
+        "slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "title": {"type": "string", "minLength": 1},
+        "language": {"type": "string", "minLength": 2},
+        "orientation": {"enum": ["vertical", "horizontal", "square", "portrait"]},
+        "aspect_ratio": {"enum": ["9:16", "16:9", "1:1", "3:4"]},
+        "target_resolution": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": {"type": "integer", "minimum": 360},
+            "height": {"type": "integer", "minimum": 360}
+          }
+        },
+        "target_duration_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
+        "mode": {"const": "faceless"},
+        "gemini_conversation_url": {"type": "string"},
+        "flow_project_url": {"type": "string"}
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": ["provider", "model", "credit_budget", "credits_spent", "credits_per_generation", "outputs_per_request", "retry_allowance"],
+      "properties": {
+        "provider": {"enum": ["gemini", "google-flow"]},
+        "model": {"type": "string", "minLength": 1},
+        "budget_unit": {"enum": ["credits", "generations"]},
+        "credit_budget": {"type": "number", "exclusiveMinimum": 0},
+        "credits_spent": {"type": "number", "minimum": 0},
+        "credits_per_generation": {"type": "number", "minimum": 0},
+        "outputs_per_request": {"type": "integer", "minimum": 1, "maximum": 4},
+        "retry_allowance": {"type": "integer", "minimum": 0}
+      }
+    },
+    "storyboard": {
+      "type": "object",
+      "required": ["provider", "model", "budget_unit", "credit_budget", "credits_spent", "credits_per_generation", "outputs_per_prompt", "retry_allowance", "generation_mode", "aspect_ratio_strategy", "style_source", "style_anchor_image", "video_reference_policy"],
+      "properties": {
+        "provider": {"enum": ["gemini", "google-flow", "built-in-imagegen"]},
+        "model": {"enum": ["image-2", "gpt-image-2"]},
+        "budget_unit": {"enum": ["credits", "generations"]},
+        "credit_budget": {"type": "number", "minimum": 0},
+        "credits_spent": {"type": "number", "minimum": 0},
+        "credits_per_generation": {"type": "number", "minimum": 0},
+        "outputs_per_prompt": {"const": 1},
+        "retry_allowance": {"type": "integer", "minimum": 0},
+        "generation_mode": {"enum": ["first-last-per-clip", "one-image-per-beat"]},
+        "aspect_ratio_strategy": {"const": "match-project"},
+        "style_source": {"const": "project.style"},
+        "style_anchor_image": {"type": "string", "minLength": 1},
+        "reference_contact_sheet": {"type": "string"},
+        "video_reference_policy": {"const": "attach-accepted-storyboards"},
+        "text_mode": {"enum": ["adaptive-integrated", "integrated-exact", "post-deterministic"]},
+        "text_language": {"enum": ["auto", "zh-CN", "en-US", "zh-CN+en-US"]},
+        "reference_pack_mode": {"enum": ["first-last", "anchor-plus-beats", "three-frame", "three-frame-integrated"]}
+      }
+    },
+    "creative": {
+      "type": "object",
+      "required": ["audience", "single_claim", "evidence", "cta", "must_say", "forbidden_claims"]
+    },
+    "director": {
+      "type": "object",
+      "required": ["contract_version", "arc", "selection_reason", "hook_type", "ending", "coverage_policy", "camera_variation_policy"],
+      "properties": {
+        "contract_version": {"const": "vox-director-plan-v1"},
+        "arc": {"enum": ["hook_payoff", "how_it_works", "myth_buster", "timeline", "pas", "bab", "man_in_hole"]},
+        "selection_reason": {"type": "string", "minLength": 1},
+        "hook_type": {"enum": ["pattern_interrupt", "surprising_stat", "direct_question", "mistake_callout", "outcome_tease"]},
+        "ending": {"enum": ["hard_cut", "quick_cta", "loop_close"]},
+        "coverage_policy": {"const": "at-least-two-framing-types-per-clip"},
+        "camera_variation_policy": {"const": "not-all-clips-identical"},
+        "camera_variation_exception": {"type": "string", "minLength": 1}
+      }
+    },
+    "style": {
+      "type": "object",
+      "required": ["palette", "paper", "halftone", "shadow", "motion_grammar", "narrator"],
+      "properties": {
+        "style_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "prompt_signature": {"type": "string", "pattern": "^STYLE_LOCK:[a-z0-9][a-z0-9-]*$"},
+        "core_style_id": {"const": "vox-editorial-core-v1"},
+        "core_prompt_signature": {"const": "VOX_CORE_LOCK:vox-editorial-core-v1"},
+        "core_invariants": {
+          "oneOf": [
+            {
+              "const": [
+                "claim-first explanatory storytelling with one dominant idea per scene",
+                "asymmetric editorial grids with clear focal hierarchy and protected negative space",
+                "layered paper cutouts, restrained print texture, consistent keylines, and shallow directional shadows",
+                "maps, charts, arrows, labels, timelines, and visual relationships used as evidence-bearing graphics",
+                "a limited palette built from one neutral paper tone, two topic colors, and one high-contrast accent",
+                "flat overhead staging, restrained 2.5D parallax, and tactile paper-motion transitions instead of cinematic realism",
+                "critical wording, numbers, labels, and calls to action use an explicit per-beat typography contract with exact language and readable hierarchy"
+              ]
+            },
+            {
+              "const": [
+                "claim-first explanatory storytelling with one dominant idea per scene",
+                "asymmetric editorial grids with clear focal hierarchy and protected negative space",
+                "layered paper cutouts, restrained print texture, consistent keylines, and shallow directional shadows",
+                "maps, charts, arrows, labels, timelines, and visual relationships used as evidence-bearing graphics",
+                "a limited palette built from one neutral paper tone, two topic colors, and one high-contrast accent",
+                "flat overhead staging, restrained 2.5D parallax, and tactile paper-motion transitions instead of cinematic realism",
+                "critical wording, numbers, subtitles, and calls to action rendered deterministically in post"
+              ]
+            }
+          ]
+        },
+        "topic_style_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "topic_prompt_signature": {"type": "string", "pattern": "^TOPIC_STYLE_LOCK:[a-z0-9][a-z0-9-]*$"},
+        "topic_selection_mode": {"const": "auto-from-brief"},
+        "topic_selection_reason": {"type": "string", "minLength": 1},
+        "topic_motifs": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+        "topic_avoid": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "theme_registry_version": {"const": "1.0"},
+        "theme_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "theme_prompt_signature": {"type": "string", "pattern": "^THEME_LOCK:[a-z0-9][a-z0-9-]*$"},
+        "narration_profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*-narration-v1$"},
+        "narration_prompt_signature": {"type": "string", "pattern": "^NARRATION_LOCK:[a-z0-9][a-z0-9-]*-narration-v1$"},
+        "theme_selection_mode": {"enum": ["auto-from-brief", "user-selected", "series-locked"]},
+        "theme_selection_reason": {"type": "string", "minLength": 1},
+        "craft_profile_id": {"const": "papercraft-diorama-stop-motion-v1"},
+        "craft_prompt_signature": {"const": "PAPERCRAFT_PHYSICS_LOCK:papercraft-diorama-stop-motion-v1"},
+        "theme": {"type": "object"},
+        "topic_adapter_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "topic_adapter_reason": {"type": "string"},
+        "visual_identity": {"type": "string", "minLength": 1},
+        "subject_treatment": {"type": "string", "minLength": 1},
+        "composition": {"type": "string", "minLength": 1},
+        "composition_by_aspect_ratio": {
+          "type": "object",
+          "properties": {
+            "9:16": {"type": "string", "minLength": 1},
+            "16:9": {"type": "string", "minLength": 1},
+            "1:1": {"type": "string", "minLength": 1},
+            "3:4": {"type": "string", "minLength": 1}
+          }
+        },
+        "typography_policy": {"type": "string", "minLength": 1},
+        "negative_prompt": {"type": "array", "items": {"type": "string"}},
+        "alignment_rules": {"type": "array", "minItems": 3, "items": {"type": "string"}}
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "role", "rights_confirmed"]
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["strategy", "master_voice_path"]
+    },
+    "manual_handoff": {
+      "type": "object",
+      "required": [
+        "mode",
+        "browser_automation",
+        "storyboard_script",
+        "video_generation_guide",
+        "download_manifest",
+        "storyboard_download_dir",
+        "video_download_dir",
+        "storyboard_ingest_report",
+        "video_ingest_report",
+        "filename_policy",
+        "duration_tolerance_seconds"
+      ],
+      "properties": {
+        "mode": {"const": "manual-guided"},
+        "browser_automation": {"const": "disabled"},
+        "storyboard_script": {"type": "string", "minLength": 1},
+        "video_generation_guide": {"type": "string", "minLength": 1},
+        "download_manifest": {"type": "string", "minLength": 1},
+        "storyboard_download_dir": {"type": "string", "minLength": 1},
+        "video_download_dir": {"type": "string", "minLength": 1},
+        "storyboard_ingest_report": {"type": "string", "minLength": 1},
+        "video_ingest_report": {"type": "string", "minLength": 1},
+        "filename_policy": {"const": "id-with-target-extension"},
+        "duration_tolerance_seconds": {"type": "number", "minimum": 0.25, "maximum": 2}
+      }
+    },
+    "production_gate": {
+      "type": "object",
+      "required": ["gate_version", "motion_contract_required", "storyboard_acceptance_required", "visible_cost_confirmation_required", "prompt_replay_required"],
+      "properties": {
+        "gate_version": {"const": "vox-production-gate-v1"},
+        "motion_contract_required": {"const": true},
+        "storyboard_acceptance_required": {"const": true},
+        "visible_cost_confirmation_required": {"const": true},
+        "prompt_replay_required": {"const": true},
+        "prompt_replay_mode": {"const": "canonical-exact-v1"},
+        "director_contract_required": {"type": "boolean"},
+        "material_provenance_required": {"type": "boolean"}
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "purpose", "duration_seconds", "voiceover", "beats", "references", "prompt_file", "output_file", "bridge_frame", "status"],
+        "properties": {
+          "duration_seconds": {"type": "number", "minimum": 3, "maximum": 10},
+          "status": {"enum": ["planned", "approved", "uploading", "generating", "generated", "downloaded", "inspected", "accepted", "repair-needed"]},
+          "coverage_exception": {"type": "string", "minLength": 1},
+          "paper_mechanism": {
+            "type": "object",
+            "required": ["type", "target_layer", "stepped_motion", "micro_rebound", "settle_lock"],
+            "properties": {
+              "type": {"enum": ["hinge", "pull-tab", "slider", "rotating-disc"]},
+              "target_layer": {"type": "string", "minLength": 1},
+              "stepped_motion": {"const": "deliberate-stepped-increments"},
+              "micro_rebound": {"const": "at-most-one-restrained-after-contact"},
+              "settle_lock": {"const": "press-flat-settle-before-next-action"}
+            }
+          },
+          "motion_contract": {
+            "type": "object",
+            "required": ["opening_state", "closing_state", "camera_policy", "transition_out", "closing_hold_seconds", "max_simultaneous_actions", "forbidden_motion"],
+            "properties": {
+              "opening_state": {"type": "string", "minLength": 1},
+              "closing_state": {"type": "string", "minLength": 1},
+              "camera_policy": {"enum": ["locked-overhead", "restrained-parallax", "single-axis-push", "static"]},
+              "transition_out": {"enum": ["stable-bridge", "editorial-cut", "paper-wipe", "clean-close"]},
+              "closing_hold_seconds": {"type": "number", "minimum": 0.5, "maximum": 3},
+              "max_simultaneous_actions": {"type": "integer", "minimum": 1, "maximum": 2},
+              "forbidden_motion": {"type": "array", "minItems": 3, "items": {"type": "string", "minLength": 1}}
+            }
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "framing": {"enum": ["system-wide", "subject", "detail"]},
+                "depth_plan": {
+                  "type": "object",
+                  "required": ["foreground_occluder", "midground_knowledge_object", "background_support", "far_background_field", "shadow_interaction"],
+                  "properties": {
+                    "foreground_occluder": {"type": "string", "minLength": 1},
+                    "midground_knowledge_object": {"type": "string", "minLength": 1},
+                    "background_support": {"type": "string", "minLength": 1},
+                    "far_background_field": {"type": "string", "minLength": 1},
+                    "shadow_interaction": {"type": "string", "minLength": 1}
+                  }
+                },
+                "onscreen_text": {
+                  "oneOf": [
+                    {"type": "string", "minLength": 1},
+                    {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                    {
+                      "type": "object",
+                      "properties": {
+                        "zh-CN": {
+                          "oneOf": [
+                            {"type": "string", "minLength": 1},
+                            {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+                          ]
+                        },
+                        "en-US": {
+                          "oneOf": [
+                            {"type": "string", "minLength": 1},
+                            {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    }
+                  ]
+                },
+                "text_layout": {"type": "string", "minLength": 1},
+                "motion": {
+                  "type": "object",
+                  "required": ["layer_group", "entry", "action", "settle", "energy"],
+                  "properties": {
+                    "layer_group": {"type": "string", "minLength": 1},
+                    "entry": {"type": "string", "minLength": 1},
+                    "action": {"type": "string", "minLength": 1},
+                    "settle": {"type": "string", "minLength": 1},
+                    "energy": {"enum": ["low", "medium", "high", "key-reveal"]}
+                  }
+                }
+              }
+            }
+          },
+          "storyboard_frames": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "beat_index", "prompt_file", "image_file", "status"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "beat_index": {"type": "integer", "minimum": 0},
+                "prompt_file": {"type": "string", "minLength": 1},
+                "image_file": {"type": "string", "minLength": 1},
+                "status": {"enum": ["planned", "approved", "generating", "generated", "inspected", "accepted", "repair-needed"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"enum": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]}}, "required": ["schema_version"]},
+      "then": {"required": ["generation"]}
+    },
+    {
+      "if": {"properties": {"schema_version": {"enum": ["1.2", "1.3", "1.4", "1.5", "1.6"]}}, "required": ["schema_version"]},
+      "then": {
+        "required": ["storyboard"],
+        "properties": {
+          "project": {"required": ["orientation", "target_resolution"]},
+          "generation": {"required": ["budget_unit"]},
+          "style": {"required": ["style_id", "prompt_signature", "visual_identity", "subject_treatment", "composition", "typography_policy", "negative_prompt", "alignment_rules"]},
+          "clips": {"items": {"required": ["storyboard_frames"]}}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"schema_version": {"enum": ["1.3", "1.4", "1.5"]}}, "required": ["schema_version"]},
+      "then": {
+        "properties": {
+          "style": {
+            "required": [
+              "core_style_id",
+              "core_prompt_signature",
+              "core_invariants",
+              "topic_style_id",
+              "topic_prompt_signature",
+              "topic_selection_mode",
+              "topic_selection_reason",
+              "topic_motifs",
+              "topic_avoid"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": "1.4"}}, "required": ["schema_version"]},
+      "then": {"required": ["manual_handoff"]}
+    },
+    {
+      "if": {"properties": {"schema_version": {"const": "1.6"}}, "required": ["schema_version"]},
+      "then": {
+        "properties": {
+          "style": {
+            "required": [
+              "core_style_id",
+              "core_prompt_signature",
+              "core_invariants",
+              "theme_registry_version",
+              "theme_id",
+              "theme_prompt_signature",
+              "narration_profile_id",
+              "narration_prompt_signature",
+              "theme_selection_mode",
+              "theme_selection_reason",
+              "topic_motifs",
+              "topic_avoid"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {"properties": {"schema_version": {"enum": ["1.5", "1.6"]}}, "required": ["schema_version"]},
+      "then": {
+        "required": ["manual_handoff", "production_gate"],
+        "properties": {
+          "clips": {
+            "items": {
+              "required": ["motion_contract"],
+              "properties": {
+                "beats": {"items": {"required": ["motion"]}}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "production_gate": {
+            "properties": {"director_contract_required": {"const": true}},
+            "required": ["director_contract_required"]
+          }
+        },
+        "required": ["production_gate"]
+      },
+      "then": {
+        "required": ["director", "production_gate"],
+        "properties": {
+          "schema_version": {"const": "1.6"},
+          "clips": {
+            "items": {
+              "properties": {"beats": {"items": {"required": ["framing"]}}}
+            }
+          },
+          "production_gate": {
+            "required": ["prompt_replay_mode"],
+            "properties": {"prompt_replay_mode": {"const": "canonical-exact-v1"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {"required": ["director"]},
+      "then": {
+        "required": ["production_gate"],
+        "properties": {
+          "schema_version": {"const": "1.6"},
+          "production_gate": {
+            "required": ["director_contract_required", "prompt_replay_mode"],
+            "properties": {
+              "director_contract_required": {"const": true},
+              "prompt_replay_mode": {"const": "canonical-exact-v1"}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "style": {
+            "anyOf": [
+              {"required": ["craft_profile_id"]},
+              {"required": ["craft_prompt_signature"]}
+            ]
+          }
+        },
+        "required": ["style"]
+      },
+      "then": {
+        "required": ["production_gate"],
+        "properties": {
+          "schema_version": {"const": "1.6"},
+          "style": {
+            "required": ["craft_profile_id", "craft_prompt_signature"],
+            "properties": {
+              "craft_profile_id": {"const": "papercraft-diorama-stop-motion-v1"},
+              "craft_prompt_signature": {"const": "PAPERCRAFT_PHYSICS_LOCK:papercraft-diorama-stop-motion-v1"}
+            }
+          },
+          "production_gate": {
+            "required": ["material_provenance_required", "prompt_replay_mode"],
+            "properties": {
+              "material_provenance_required": {"const": true},
+              "prompt_replay_mode": {"const": "canonical-exact-v1"}
+            }
+          },
+          "clips": {
+            "items": {
+              "required": ["paper_mechanism", "motion_contract"],
+              "properties": {
+                "motion_contract": {
+                  "required": ["max_simultaneous_actions"],
+                  "properties": {"max_simultaneous_actions": {"const": 1}}
+                },
+                "beats": {"items": {"required": ["depth_plan"]}}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "clips": {
+            "contains": {
+              "anyOf": [
+                {"required": ["paper_mechanism"]},
+                {
+                  "properties": {"beats": {"contains": {"required": ["depth_plan"]}}},
+                  "required": ["beats"]
+                }
+              ]
+            }
+          }
+        },
+        "required": ["clips"]
+      },
+      "then": {
+        "required": ["style", "production_gate"],
+        "properties": {
+          "schema_version": {"const": "1.6"},
+          "style": {
+            "required": ["craft_profile_id", "craft_prompt_signature"],
+            "properties": {
+              "craft_profile_id": {"const": "papercraft-diorama-stop-motion-v1"},
+              "craft_prompt_signature": {"const": "PAPERCRAFT_PHYSICS_LOCK:papercraft-diorama-stop-motion-v1"}
+            }
+          },
+          "production_gate": {
+            "required": ["material_provenance_required"],
+            "properties": {"material_provenance_required": {"const": true}}
+          }
+        }
+      }
+    }
+  ]
+}

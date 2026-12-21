@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "presets": [
+    {
+      "id": "halftone-paper-collage-assembly-v1",
+      "label": "半调纸拼贴逐件组装 B-roll",
+      "path": "halftone-paper-collage-assembly-v1.json",
+      "supported_aspect_ratios": ["9:16", "16:9", "1:1", "3:4"],
+      "default_duration_seconds": 5,
+      "status": "built-in"
+    }
+  ]
+}
