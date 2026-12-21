@@ -1,12 +1,12 @@
 # Release checklist
 
-当前状态：**许可证待确认的本地发布候选**。本文件不是许可授权，也不是已经发布的声明。
+[项目源码](https://github.com/gnipbao/vox-style-video)采用 [MIT 许可证](https://github.com/gnipbao/vox-style-video/blob/main/LICENSE)。发布版本前，请逐项核对以下内容。
 
-## 首次公开前
+## 版本发布前
 
-- [ ] 维护者选择 LICENSE、确认版权署名和对本仓库内容的授权权利。不要把上游 MIT 标签自动套到本项目。
+- [ ] 核对 LICENSE 中的版权署名和年份，确认新增内容的授权范围。
 - [ ] 核对 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 及三份来源记录；任何复制的代码、文字或素材须有相应授权/通知。MiniMax H3 Community License 不应被描述为 MIT。
-- [ ] 修改 README/CONTRIBUTING 中的待定状态；将真实仓库地址和问题反馈渠道写入对外页面。
+- [ ] 确认 README 和 CONTRIBUTING 中的许可证及问题反馈链接有效。
 - [ ] 将**包含 SKILL.md 的这个目录**作为仓库根；不要发布其父目录、私人项目、旧 dist、审计记录或安装备份。
 - [ ] 运行下面的完整检查；在干净临时目录试装并重复验证。最低 Python 与第二操作系统须看真实 CI 结果。
 - [ ] 补至少一个确有公开权利的真实样片及输入、主题、模型/UI 日期、人工 QA 结论、已知缺陷。技术 fixture 或无字主题板不能冒充完整生成演示。

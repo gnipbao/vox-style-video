@@ -1,6 +1,6 @@
 # Sources and licensing boundaries
 
-This is a provenance record, not a license grant or legal opinion. The project's own LICENSE is pending maintainer confirmation. Vox and other product names identify inspiration or compatible workflows; they do not imply affiliation, endorsement, or included brand assets.
+The project's original work is licensed under the [MIT License](https://github.com/gnipbao/vox-style-video/blob/main/LICENSE). Third-party materials remain subject to their respective terms. Vox and other product names identify inspiration or compatible workflows without implying affiliation, endorsement, or inclusion of brand assets.
 
 ## Referenced projects
 

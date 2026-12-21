@@ -1,6 +1,6 @@
 # Contributing
 
-本项目当前许可证尚未确认；在明确贡献授权条件前，请先报告问题或讨论设计，暂缓合并外部代码贡献。
+本项目采用 [MIT 许可证](https://github.com/gnipbao/vox-style-video/blob/main/LICENSE)。请先在 [GitHub Issues](https://github.com/gnipbao/vox-style-video/issues) 报告问题或讨论设计。在明确贡献授权条件前，暂缓合并外部代码贡献。
 
 ## 小范围、可重放的修改
 

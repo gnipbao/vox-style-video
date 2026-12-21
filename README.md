@@ -4,7 +4,7 @@
 
 An agent skill for original editorial paper-collage videos: planning, storyboards, manual generation handoff, local QA and assembly. Local scripts use the Python standard library; media work additionally requires FFmpeg.
 
-当前是发布准备版，**本项目许可证尚待维护者确认，不应标注为已获 MIT 或其他开源授权**。发布条件见 [RELEASING.md](RELEASING.md)。本项目与 Vox / Vox Media 没有隶属或背书关系，不提供其商标、字体或素材。
+本项目采用 [MIT 许可证](https://github.com/gnipbao/vox-style-video/blob/main/LICENSE)。第三方内容及用户素材的授权范围见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目与 Vox / Vox Media 没有隶属或背书关系，不提供其商标、字体或素材。
 
 ## 能做什么
 
